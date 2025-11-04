@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteDestek — Uzaktan IT Desteği, Ağ Kurulumu, Sunucu Yönetimi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #002e6f;
+            --accent: #00C896;
+            --light: #ffffff;
+            --gray: #f5f7fa;
+            --dark-gray: #6b7280;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4a90e2;
+            --accent: #00C896;
+            --light: #121212;
+            --gray: #1e1e1e;
+            --dark-gray: #a0a0a0;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--light);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] header {
+            background-color: rgba(30, 30, 30, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .desktop-nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .desktop-nav a:hover {
+            color: var(--accent);
+        }
+
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Header Controls */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            transition: var(--transition);
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .lang-flag {
+            position: absolute;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tr-flag {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .en-flag {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .language-toggle.en .tr-flag {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .language-toggle.en .en-flag {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            transition: var(--transition);
+            border: none;
+            color: var(--primary);
+        }
+
+        .theme-icon {
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .sun {
+            display: block;
+        }
+
+        .moon {
+            display: none;
+        }
+
+        [data-theme="dark"] .sun {
+            display: none;
+        }
+
+        [data-theme="dark"] .moon {
+            display: block;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            z-index: 1001;
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--light);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .mobile-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-nav a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-controls {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            min-height: 450px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero-slider {
+            height: 100%;
+            position: relative;
+            touch-action: pan-y;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, rgba(0, 46, 111, 0.8) 40%, transparent 100%);
+        }
+
+        [data-theme="dark"] .slide-overlay {
+            background: linear-gradient(90deg, rgba(30, 30, 30, 0.9) 0%, rgba(30, 30, 30, 0.7) 40%, transparent 100%);
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 0 40px;
+            color: white;
+        }
+
+        .slide h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .slide p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 200, 150, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 200, 150, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .slider-arrow {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Services Section */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--light);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="dark"] .service-card {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1));
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            color: var(--dark-gray);
+        }
+
+        /* Why Us Section */
+        .why-us {
+            background-color: var(--gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] .feature-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--dark-gray);
+        }
+
+        /* About & Contact Section */
+        .about-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-content h3, .contact-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+
+        .about-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .about-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--dark-gray);
+        }
+
+        .about-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .contact-content {
+            background-color: #f7fdf9;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        [data-theme="dark"] .contact-content {
+            background-color: #1a2a2a;
+        }
+
+        .contact-info {
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        .contact-item i {
+            margin-right: 10px;
+            color: var(--accent);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Manrope', sans-serif;
+            transition: var(--transition);
+            background-color: var(--light);
+            color: var(--dark-gray);
+        }
+
+        [data-theme="dark"] .contact-form input, 
+        [data-theme="dark"] .contact-form textarea {
+            border: 1px solid #444;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0, 200, 150, 0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-buttons .btn {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 200, 150, 0.3);
+            transition: var(--transition);
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 200, 150, 0.4);
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.05;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-contact {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .slide h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                height: 50vh;
+                min-height: 400px;
+            }
+            
+            .slider-arrows {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .slide h1 {
+                font-size: 1.8rem;
+            }
+            
+            .slide p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                height: 45vh;
+                min-height: 350px;
+            }
+            
+            .floating-elements {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .slide-content {
+                padding: 0 20px;
+            }
+            
+            .services-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+            }
+            
+            .hero {
+                height: 40vh;
+                min-height: 300px;
+            }
+            
+            .header-controls {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">ByteDestek Burkito BABA </span>
+            </div>
+            
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
+                    <li><a href="#services" data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</a></li>
+                    <li><a href="#why-us" data-tr="Neden Biz?" data-en="Why Us?">Neden Biz?</a></li>
+                    <li><a href="#about" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+                    <li><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a></li>
+                    <li class="header-controls">
+                        <button class="language-toggle">
+                            <span class="lang-flag tr-flag">TR</span>
+                            <span class="lang-flag en-flag">EN</span>
+                        </button>
+                        <button class="theme-toggle">
+                            <i class="theme-icon sun fas fa-sun"></i>
+                            <i class="theme-icon moon fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn" data-tr="☰" data-en="☰">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-nav">
+        <button class="close-menu" data-tr="×" data-en="×">×</button>
+        <ul>
+            <li><a href="#home" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a></li>
+            <li><a href="#services" data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</a></li>
+            <li><a href="#why-us" data-tr="Neden Biz?" data-en="Why Us?">Neden Biz?</a></li>
+            <li><a href="#about" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+            <li><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a></li>
+        </ul>
+        <div class="mobile-controls">
+            <button class="language-toggle">
+                <span class="lang-flag tr-flag">TR</span>
+                <span class="lang-flag en-flag">EN</span>
+            </button>
+            <button class="theme-toggle">
+                <i class="theme-icon sun fas fa-sun"></i>
+                <i class="theme-icon moon fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+        <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider" id="heroSlider">
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1 data-tr="Uzaktan IT Desteği" data-en="Remote IT Support">Uzaktan IT Desteği</h1>
+                    <p data-tr="Küçük işletmeler ve esnaflar için hızlı, güvenilir ve profesyonel teknoloji çözümleri." data-en="Fast, reliable and professional technology solutions for small businesses and tradespeople.">Küçük işletmeler ve esnaflar için hızlı, güvenilir ve profesyonel teknoloji çözümleri.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/905551234567" class="btn btn-primary" target="_blank" data-tr="WhatsApp ile Hemen" data-en="Contact via WhatsApp">WhatsApp ile Hemen</a>
+                        <a href="#contact" class="btn btn-secondary" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1539627831859-a911cf04d3cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1951&q=80');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1 data-tr="Ağ Kurulumu & Yönetimi" data-en="Network Setup & Management">Ağ Kurulumu & Yönetimi</h1>
+                    <p data-tr="Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri." data-en="Office network architecture, wireless optimization and installation services.">Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/905551234567" class="btn btn-primary" target="_blank" data-tr="WhatsApp ile Hemen" data-en="Contact via WhatsApp">WhatsApp ile Hemen</a>
+                        <a href="#contact" class="btn btn-secondary" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1 data-tr="Siber Güvenlik Çözümleri" data-en="Cyber Security Solutions">Siber Güvenlik Çözümleri</h1>
+                    <p data-tr="Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları." data-en="Vulnerability scanning, policy recommendations and basic security applications.">Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.</p>
+                    <div class="hero-buttons">
+                        <a href="https://wa.me/905551234567" class="btn btn-primary" target="_blank" data-tr="WhatsApp ile Hemen" data-en="Contact via WhatsApp">WhatsApp ile Hemen</a>
+                        <a href="#contact" class="btn btn-secondary" data-tr="Teklif Al" data-en="Get Quote">Teklif Al</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-arrows">
+                <button class="slider-arrow prev-arrow">❮</button>
+                <button class="slider-arrow next-arrow">❯</button>
+            </div>
+            
+            <div class="slider-nav">
+                <div class="slider-dot active" data-slide="0"></div>
+                <div class="slider-dot" data-slide="1"></div>
+                <div class="slider-dot" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</h2>
+                <p data-tr="Küçük işletmelerin ihtiyaçlarına yönelik özel olarak tasarlanmış IT çözümlerimiz" data-en="Our specially designed IT solutions for the needs of small businesses">Küçük işletmelerin ihtiyaçlarına yönelik özel olarak tasarlanmış IT çözümlerimiz</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-tr="Uzaktan Masaüstü Desteği" data-en="Remote Desktop Support">Uzaktan Masaüstü Desteği</h3>
+                        <p data-tr="Anında bağlantı ile bilgisayar sorunlarını çözüyoruz; kurulum, optimizasyon, yazılım desteği." data-en="We solve computer problems with instant connection; installation, optimization, software support.">Anında bağlantı ile bilgisayar sorunlarını çözüyoruz; kurulum, optimizasyon, yazılım desteği.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1563013541-3a966a5c5f13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-tr="Siber Güvenlik" data-en="Cyber Security">Siber Güvenlik</h3>
+                        <p data-tr="Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları." data-en="Vulnerability scanning, policy recommendations and basic security applications.">Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-tr="Ağ Kurulumu" data-en="Network Setup">Ağ Kurulumu</h3>
+                        <p data-tr="Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri." data-en="Office network architecture, wireless optimization and installation services.">Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');"></div>
+                    <div class="service-content">
+                        <h3 data-tr="Web Site Yapımı" data-en="Website Development">Web Site Yapımı</h3>
+                        <p data-tr="Modern, responsive ve SEO uyumlu web siteleri tasarlıyoruz." data-en="We design modern, responsive and SEO compatible websites.">Modern, responsive ve SEO uyumlu web siteleri tasarlıyoruz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="section why-us" id="why-us">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 data-tr="Neden Biz?" data-en="Why Us?">Neden Biz?</h2>
+                <p data-tr="ByteDestek'i tercih eden işletmelerin deneyimlediği farklar" data-en="The differences experienced by businesses that prefer ByteDestek">ByteDestek'i tercih eden işletmelerin deneyimlediği farklar</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3 data-tr="Hızlı Müdahale" data-en="Fast Response">Hızlı Müdahale</h3>
+                    <p data-tr="Uzaktan müdahalelerle sorunları dakikalar içinde çözüyoruz." data-en="We solve problems within minutes with remote interventions.">Uzaktan müdahalelerle sorunları dakikalar içinde çözüyoruz.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🔒</div>
+                    <h3 data-tr="Güvenli Bağlantı" data-en="Secure Connection">Güvenli Bağlantı</h3>
+                    <p data-tr="Tüm bağlantılar şifreli ve onaylı yöntemlerle kurulur." data-en="All connections are established with encrypted and approved methods.">Tüm bağlantılar şifreli ve onaylı yöntemlerle kurulur.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🧠</div>
+                    <h3 data-tr="Deneyim" data-en="Experience">Deneyim</h3>
+                    <p data-tr="Farklı sektörlerde pratik tecrübeler." data-en="Practical experience in different sectors.">Farklı sektörlerde pratik tecrübeler.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">💰</div>
+                    <h3 data-tr="Şeffaf Fiyat" data-en="Transparent Pricing">Şeffaf Fiyat</h3>
+                    <p data-tr="Açık paketler: saatlik veya aylık bakım seçenekleri." data-en="Clear packages: hourly or monthly maintenance options.">Açık paketler: saatlik veya aylık bakım seçenekleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Contact Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-contact">
+                <div class="about-content fade-in">
+                    <h3 data-tr="Hakkımızda" data-en="About Us">Hakkımızda</h3>
+                    <p data-tr="ByteDestek, küçük işletmeler ve esnaflara pratik, güvenilir ve hızlı IT çözümleri sunar." data-en="ByteDestek provides practical, reliable and fast IT solutions to small businesses and tradespeople.">ByteDestek, küçük işletmeler ve esnaflara pratik, güvenilir ve hızlı IT çözümleri sunar.</p>
+                    <p data-tr="Amacımız; zaman kaybını önlemek, verimliliği artırmak ve teknoloji kaynaklı riskleri azaltmaktır." data-en="Our aim is to prevent time loss, increase efficiency and reduce technology-related risks.">Amacımız; zaman kaybını önlemek, verimliliği artırmak ve teknoloji kaynaklı riskleri azaltmaktır.</p>
+                    <ul class="about-list">
+                        <li data-tr="Uzaktan çözüm & yerinde müdahale kombinasyonu" data-en="Remote solution & on-site intervention combination">Uzaktan çözüm & yerinde müdahale kombinasyonu</li>
+                        <li data-tr="Uzun süreli bakım anlaşmaları" data-en="Long-term maintenance agreements">Uzun süreli bakım anlaşmaları</li>
+                        <li data-tr="Şeffaf faturalama ve ön bilgilendirme" data-en="Transparent billing and pre-notification">Şeffaf faturalama ve ön bilgilendirme</li>
+                    </ul>
+                </div>
+                
+                <div class="contact-content fade-in" id="contact">
+                    <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i> <span>WhatsApp: +90 555 123 45 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i> <span>Telefon: +90 212 123 45 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i> <span>E-posta: info@bytedestek.com</span>
+                        </div>
+                    </div>
+                    
+                    <form class="contact-form">
+                        <input type="text" placeholder="Adınız" data-tr-placeholder="Adınız" data-en-placeholder="Your Name" required>
+                        <input type="text" placeholder="E-posta veya Telefon" data-tr-placeholder="E-posta veya Telefon" data-en-placeholder="Email or Phone" required>
+                        <textarea placeholder="Mesajınız" data-tr-placeholder="Mesajınız" data-en-placeholder="Your Message" required></textarea>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary" data-tr="Gönder" data-en="Send">Gönder</button>
+                            <a href="#" class="btn btn-secondary" data-tr="WhatsApp ile" data-en="Via WhatsApp">WhatsApp ile</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p data-tr="© 2025 ByteDestek • İstanbul & Türkiye geneli destek" data-en="© 2025 ByteDestek • Istanbul & Turkey wide support">© 2025 ByteDestek • İstanbul & Türkiye geneli destek</p>
+        </div>
+    </footer>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <button class="floating-btn" id="scrollTopBtn">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/905551234567" class="floating-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Dil desteği için dil verileri
+        const translations = {
+            tr: {
+                // Nav
+                "Ana Sayfa": "Ana Sayfa",
+                "Hizmetlerimiz": "Hizmetlerimiz", 
+                "Neden Biz?": "Neden Biz?",
+                "Hakkımızda": "Hakkımızda",
+                "İletişim": "İletişim",
+                
+                // Hero
+                "Uzaktan IT Desteği": "Uzaktan IT Desteği",
+                "Küçük işletmeler ve esnaflar için hızlı, güvenilir ve profesyonel teknoloji çözümleri.": "Küçük işletmeler ve esnaflar için hızlı, güvenilir ve profesyonel teknoloji çözümleri.",
+                "Ağ Kurulumu & Yönetimi": "Ağ Kurulumu & Yönetimi",
+                "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.": "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.",
+                "Siber Güvenlik Çözümleri": "Siber Güvenlik Çözümleri",
+                "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.": "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.",
+                "WhatsApp ile Hemen": "WhatsApp ile Hemen",
+                "Teklif Al": "Teklif Al",
+                
+                // Services
+                "Hizmetlerimiz": "Hizmetlerimiz",
+                "Küçük işletmelerin ihtiyaçlarına yönelik özel olarak tasarlanmış IT çözümlerimiz": "Küçük işletmelerin ihtiyaçlarına yönelik özel olarak tasarlanmış IT çözümlerimiz",
+                "Uzaktan Masaüstü Desteği": "Uzaktan Masaüstü Desteği",
+                "Anında bağlantı ile bilgisayar sorunlarını çözüyoruz; kurulum, optimizasyon, yazılım desteği.": "Anında bağlantı ile bilgisayar sorunlarını çözüyoruz; kurulum, optimizasyon, yazılım desteği.",
+                "Siber Güvenlik": "Siber Güvenlik",
+                "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.": "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.",
+                "Ağ Kurulumu": "Ağ Kurulumu",
+                "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.": "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.",
+                "Web Site Yapımı": "Web Site Yapımı",
+                "Modern, responsive ve SEO uyumlu web siteleri tasarlıyoruz.": "Modern, responsive ve SEO uyumlu web siteleri tasarlıyoruz.",
+                
+                // Why Us
+                "Neden Biz?": "Neden Biz?",
+                "ByteDestek'i tercih eden işletmelerin deneyimlediği farklar": "ByteDestek'i tercih eden işletmelerin deneyimlediği farklar",
+                "Hızlı Müdahale": "Hızlı Müdahale",
+                "Uzaktan müdahalelerle sorunları dakikalar içinde çözüyoruz.": "Uzaktan müdahalelerle sorunları dakikalar içinde çözüyoruz.",
+                "Güvenli Bağlantı": "Güvenli Bağlantı",
+                "Tüm bağlantılar şifreli ve onaylı yöntemlerle kurulur.": "Tüm bağlantılar şifreli ve onaylı yöntemlerle kurulur.",
+                "Deneyim": "Deneyim",
+                "Farklı sektörlerde pratik tecrübeler.": "Farklı sektörlerde pratik tecrübeler.",
+                "Şeffaf Fiyat": "Şeffaf Fiyat",
+                "Açık paketler: saatlik veya aylık bakım seçenekleri.": "Açık paketler: saatlik veya aylık bakım seçenekleri.",
+                
+                // About & Contact
+                "Hakkımızda": "Hakkımızda",
+                "ByteDestek, küçük işletmeler ve esnaflara pratik, güvenilir ve hızlı IT çözümleri sunar.": "ByteDestek, küçük işletmeler ve esnaflara pratik, güvenilir ve hızlı IT çözümleri sunar.",
+                "Amacımız; zaman kaybını önlemek, verimliliği artırmak ve teknoloji kaynaklı riskleri azaltmaktır.": "Amacımız; zaman kaybını önlemek, verimliliği artırmak ve teknoloji kaynaklı riskleri azaltmaktır.",
+                "Uzaktan çözüm & yerinde müdahale kombinasyonu": "Uzaktan çözüm & yerinde müdahale kombinasyonu",
+                "Uzun süreli bakım anlaşmaları": "Uzun süreli bakım anlaşmaları",
+                "Şeffaf faturalama ve ön bilgilendirme": "Şeffaf faturalama ve ön bilgilendirme",
+                "İletişim": "İletişim",
+                "Gönder": "Gönder",
+                "WhatsApp ile": "WhatsApp ile",
+                
+                // Footer
+                "© 2025 ByteDestek • İstanbul & Türkiye geneli destek": "© 2025 ByteDestek • İstanbul & Türkiye geneli destek",
+                
+                // Placeholders
+                "Adınız": "Adınız",
+                "E-posta veya Telefon": "E-posta veya Telefon",
+                "Mesajınız": "Mesajınız"
+            },
+            en: {
+                // Nav
+                "Ana Sayfa": "Home",
+                "Hizmetlerimiz": "Our Services", 
+                "Neden Biz?": "Why Us?",
+                "Hakkımızda": "About Us",
+                "İletişim": "Contact",
+                
+                // Hero
+                "Uzaktan IT Desteği": "Remote IT Support",
+                "Küçük işletmeler ve esnaflar için hızlı, güvenilir ve profesyonel teknoloji çözümleri.": "Fast, reliable and professional technology solutions for small businesses and tradespeople.",
+                "Ağ Kurulumu & Yönetimi": "Network Setup & Management",
+                "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.": "Office network architecture, wireless optimization and installation services.",
+                "Siber Güvenlik Çözümleri": "Cyber Security Solutions",
+                "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.": "Vulnerability scanning, policy recommendations and basic security applications.",
+                "WhatsApp ile Hemen": "Contact via WhatsApp",
+                "Teklif Al": "Get Quote",
+                
+                // Services
+                "Hizmetlerimiz": "Our Services",
+                "Küçük işletmelerin ihtiyaçlarına yönelik özel olarak tasarlanmış IT çözümlerimiz": "Our specially designed IT solutions for the needs of small businesses",
+                "Uzaktan Masaüstü Desteği": "Remote Desktop Support",
+                "Anında bağlantı ile bilgisayar sorunlarını çözüyoruz; kurulum, optimizasyon, yazılım desteği.": "We solve computer problems with instant connection; installation, optimization, software support.",
+                "Siber Güvenlik": "Cyber Security",
+                "Zafiyet taraması, politika önerileri ve temel güvenlik uygulamaları.": "Vulnerability scanning, policy recommendations and basic security applications.",
+                "Ağ Kurulumu": "Network Setup",
+                "Ofis ağ mimarisi, kablosuz optimizasyon ve kurulum hizmetleri.": "Office network architecture, wireless optimization and installation services.",
+                "Web Site Yapımı": "Website Development",
+                "Modern, responsive ve SEO uyumlu web siteleri tasarlıyoruz.": "We design modern, responsive and SEO compatible websites.",
+                
+                // Why Us
+                "Neden Biz?": "Why Us?",
+                "ByteDestek'i tercih eden işletmelerin deneyimlediği farklar": "The differences experienced by businesses that prefer ByteDestek",
+                "Hızlı Müdahale": "Fast Response",
+                "Uzaktan müdahalelerle sorunları dakikalar içinde çözüyoruz.": "We solve problems within minutes with remote interventions.",
+                "Güvenli Bağlantı": "Secure Connection",
+                "Tüm bağlantılar şifreli ve onaylı yöntemlerle kurulur.": "All connections are established with encrypted and approved methods.",
+                "Deneyim": "Experience",
+                "Farklı sektörlerde pratik tecrübeler.": "Practical experience in different sectors.",
+                "Şeffaf Fiyat": "Transparent Pricing",
+                "Açık paketler: saatlik veya aylık bakım seçenekleri.": "Clear packages: hourly or monthly maintenance options.",
+                
+                // About & Contact
+                "Hakkımızda": "About Us",
+                "ByteDestek, küçük işletmeler ve esnaflara pratik, güvenilir ve hızlı IT çözümleri sunar.": "ByteDestek provides practical, reliable and fast IT solutions to small businesses and tradespeople.",
+                "Amacımız; zaman kaybını önlemek, verimliliği artırmak ve teknoloji kaynaklı riskleri azaltmaktır.": "Our aim is to prevent time loss, increase efficiency and reduce technology-related risks.",
+                "Uzaktan çözüm & yerinde müdahale kombinasyonu": "Remote solution & on-site intervention combination",
+                "Uzun süreli bakım anlaşmaları": "Long-term maintenance agreements",
+                "Şeffaf faturalama ve ön bilgilendirme": "Transparent billing and pre-notification",
+                "İletişim": "Contact",
+                "Gönder": "Send",
+                "WhatsApp ile": "Via WhatsApp",
+                
+                // Footer
+                "© 2025 ByteDestek • İstanbul & Türkiye geneli destek": "© 2025 ByteDestek • Istanbul & Turkey wide support",
+                
+                // Placeholders
+                "Adınız": "Your Name",
+                "E-posta veya Telefon": "Email or Phone",
+                "Mesajınız": "Your Message"
+            }
+        };
+
+        // Mevcut dil
+        let currentLanguage = 'tr';
+
+        // Dil değiştirme fonksiyonu
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Tüm çevrilebilir elementleri bul
+            const translatableElements = document.querySelectorAll('[data-tr], [data-tr-placeholder]');
+            
+            // Her element için çeviri yap
+            translatableElements.forEach(element => {
+                if (element.hasAttribute('data-tr')) {
+                    const trText = element.getAttribute('data-tr');
+                    const enText = element.getAttribute('data-en');
+                    element.textContent = lang === 'tr' ? trText : enText;
+                }
+                
+                if (element.hasAttribute('data-tr-placeholder')) {
+                    const trPlaceholder = element.getAttribute('data-tr-placeholder');
+                    const enPlaceholder = element.getAttribute('data-en-placeholder');
+                    element.placeholder = lang === 'tr' ? trPlaceholder : enPlaceholder;
+                }
+            });
+            
+            // Dil butonlarını güncelle
+            document.querySelectorAll('.language-toggle').forEach(toggle => {
+                if (lang === 'en') {
+                    toggle.classList.add('en');
+                } else {
+                    toggle.classList.remove('en');
+                }
+            });
+            
+            // Sayfa başlığını güncelle
+            document.title = lang === 'tr' 
+                ? "ByteDestek — Uzaktan IT Desteği, Ağ Kurulumu, Sunucu Yönetimi" 
+                : "ByteDestek — Remote IT Support, Network Setup, Server Management";
+                
+            // HTML lang attribute'unu güncelle
+            document.documentElement.lang = lang;
+            
+            // Dil tercihini localStorage'a kaydet
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Hero Slider with Touch Support
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevArrow = document.querySelector('.prev-arrow');
+        const nextArrow = document.querySelector('.next-arrow');
+        const heroSlider = document.getElementById('heroSlider');
+        let currentSlide = 0;
+        let startX = 0;
+        let endX = 0;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        prevArrow.addEventListener('click', prevSlide);
+        nextArrow.addEventListener('click', nextSlide);
+        
+        // Auto slide change
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        // Pause auto slide on hover
+        heroSlider.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        heroSlider.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Touch swipe support
+        heroSlider.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+        
+        heroSlider.addEventListener('touchend', (e) => {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            
+            if (startX - endX > swipeThreshold) {
+                // Swipe left - next slide
+                nextSlide();
+            } else if (endX - startX > swipeThreshold) {
+                // Swipe right - previous slide
+                prevSlide();
+            }
+        }
+        
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        function checkScroll() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+        
+                // Contact form butonları için smooth scroll
+        document.querySelectorAll('a[href="#contact"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetElement = document.querySelector('#contact');
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                }
+            });
+        });
+
+        // Dark Mode Toggle
+        const themeToggles = document.querySelectorAll('.theme-toggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('theme') || 
+                          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+        }
+        
+        themeToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                if (body.getAttribute('data-theme') === 'dark') {
+                    body.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        });
+        
+        // Language Toggle
+        const languageToggles = document.querySelectorAll('.language-toggle');
+        
+        languageToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const newLang = currentLanguage === 'tr' ? 'en' : 'tr';
+                changeLanguage(newLang);
+            });
+        });
+        
+        // Sayfa yüklendiğinde kayıtlı dili kontrol et
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'tr';
+            changeLanguage(savedLanguage);
+        });
+        
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.style.display = 'flex';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Particle Background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Rastgele boyut ve pozisyon
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 15;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Sayfa yüklendiğinde partikülleri oluştur
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
